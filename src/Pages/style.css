@@ -1,0 +1,31 @@
+.login{
+   font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ;
+   color: rgb(24, 190, 71);
+}
+/* *{
+background-color: rgb(93, 165, 228);
+margin-top: 40px;
+} */
+/* .google{
+   background-color: white;
+   color: white;
+
+} */
+google:hover {
+   background-color: white;
+
+}
+.bag{
+   color: green;
+}
+/* .naw{
+   position: fixed;
+    top: 0;
+    
+} */
+ .nav-link{
+   color: white;
+ }
+ .nav-link:hover{
+   color: rgb(21, 76, 127);
+ }
