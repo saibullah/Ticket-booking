@@ -1,0 +1,58 @@
+.login-page{
+    min-height:100vh;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed,#06b6d4);
+    display:flex;
+    align-items:center;
+}
+
+.login-card{
+    border-radius:25px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,.95);
+    transition:.4s;
+}
+
+.login-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 60px rgba(0,0,0,.25)!important;
+}
+
+.input-group-text{
+    background:#f5f5f5;
+    border:none;
+}
+
+.form-control{
+    border:none;
+    background:#f5f5f5;
+    padding:14px;
+}
+
+.form-control:focus{
+    background:white;
+    box-shadow:none;
+}
+
+.login-btn{
+    padding:12px;
+    font-size:18px;
+    font-weight:600;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    transform:scale(1.02);
+}
+
+.card-body h2{
+    color:#222;
+}
+
+a{
+    font-size:14px;
+}
+
+.form-check-input{
+    cursor:pointer;
+}

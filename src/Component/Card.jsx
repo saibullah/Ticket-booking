@@ -66,47 +66,108 @@ function Card() {
     return <Navigate to="/" />;
   }
   return (
-    <div className='container-fluid mt-3'>
-      <div className='row g-3'>
-        <div className=''>
-          
-          <input
-            type="text"
-            className="form-control mb-3 col-sm-6"
-            placeholder="Search products"
-            onChange={(item) => setSearch(item.target.value)}
-          />
+    <div className="product-page">
 
-          <select onChange={(e) => setPrice(e.target.value)} className='btn mb-3 bg-dark text-light' >
+  <div className="container py-5">
 
-            <option value="all">All</option>
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">high</option>
-          </select>
-        </div>
-        {filteredProduct.map((product) => {
-          return (
-            <div className=' col-sm-12 col-md-6 col-lg-4 col-xl-3' key={product._id} >
-              <div >
-                <div className='card'>
-                  <img src={product.image} alt="img" style={{ height: '450px', objectFit: 'fill' }} />
-                  <div className='card-body'>
-                    <h4>{product.name}</h4>
-                    <p className='mb-1'>{product.title}</p>
-                    <p>Releasedate: {product.releasedate}</p>
-                    <p><b>Price : ${product.ticketprice}</b></p>
-                    <div className='text-center'>
-                      <button className='btn bg-primary text-light m-3' onClick={() => Add(product)}>Add to cart</button>
-                      <button className='btn bg-success m-3 ' onClick={() => navigate(`/detail/${product._id}`)}>Detail</button></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )
-        })}
-      </div>
+    <div className="text-center mb-5">
+      <h1 className="fw-bold">🎬 Movie Tickets</h1>
+      <p className="text-muted">
+        Book your favorite movie tickets instantly.
+      </p>
     </div>
+
+    <div className="row mb-4">
+
+      <div className="col-md-8 mb-3">
+        <input
+          type="text"
+          className="form-control search-box"
+          placeholder="🔍 Search movies..."
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+
+      <div className="col-md-4">
+        <select
+          className="form-select filter-box"
+          onChange={(e) => setPrice(e.target.value)}
+        >
+          <option value="all">All Prices</option>
+          <option value="low">Low Price</option>
+          <option value="medium">Medium Price</option>
+          <option value="high">High Price</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div className="row g-4">
+
+      {filteredProduct.map((product) => (
+
+        <div
+          className="col-sm-12 col-md-6 col-lg-4 col-xl-3"
+          key={product._id}
+        >
+
+          <div className="card movie-card shadow border-0 h-100">
+
+            <div className="image-box">
+              <img
+                src={product.image}
+                className="card-img-top"
+                alt={product.name}
+              />
+
+              <span className="price-tag">
+                ${product.ticketprice}
+              </span>
+            </div>
+
+            <div className="card-body">
+
+              <h4 className="fw-bold">{product.name}</h4>
+
+              <p className="text-muted mb-2">
+                {product.title}
+              </p>
+
+              <p className="small text-secondary">
+                📅 {product.releasedate}
+              </p>
+
+              <div className="d-grid gap-2 mt-4">
+
+                <button
+                  className="btn btn-primary premium-btn"
+                  onClick={() => Add(product)}
+                >
+                  🛒 Add to Cart
+                </button>
+
+                <button
+                  className="btn btn-outline-dark premium-btn"
+                  onClick={() => navigate(`/detail/${product._id}`)}
+                >
+                  View Details
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      ))}
+
+    </div>
+
+  </div>
+
+</div>
   )
 }
 

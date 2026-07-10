@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GoogleLogin } from '@react-oauth/google';
-import './style.css'
+import '../Login.css'
+import { FaEnvelope, FaLock } from "react-icons/fa";
+
 
 function Login() {
     const navigate = useNavigate();
@@ -35,30 +37,99 @@ function Login() {
         console.log("Login Failed");
     }
     return (
-        <div className='container mt-5 pt-5 '>
-            <div className=' row d-flex justify-content-center m-auto '>
-                <div className='col-sm-6 m-auto '>
-                    <div className='card shadow'>
-                        <div className='card-body'>
-                            <form action="">
-                                <div className='container- '>
-                                    <h2 className='text-center login'>Login</h2>
-                                    <input className='form-control my-3' type="email" placeholder='Enter Your Email' onChange={(e) => setEmail(e.target.value)} />
-                                    <input className='form-control my-3' type="password" placeholder='Enter Your Password' onChange={(e) => setPassword(e.target.value)} />
-                                    <div className='d-flex justify-content-center align-item-center'>
-                                        <button className='btn bg-primary my-3' onClick={handleLogin}>Submit</button>
-                                    </div>
-                                    <div className='my-3'>
-                                        <GoogleLogin onSuccess={handleSuccess} onError={handleError} />
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+       
+<div className="login-page">
+  <div className="container">
+    <div className="row justify-content-center align-items-center min-vh-100">
+      <div className="col-md-6 col-lg-5">
+
+        <div className="card login-card border-0 shadow-lg">
+
+          <div className="card-body p-5">
+
+            <div className="text-center mb-4">
+              <h2 className="fw-bold">Welcome Back 👋</h2>
+              <p className="text-muted">
+                Login to continue your journey
+              </p>
             </div>
 
+            <form>
+
+              <div className="input-group mb-3">
+                <span className="input-group-text">
+                  <FaEnvelope />
+                </span>
+                <input
+                  type="email"
+                  className="form-control"
+                  placeholder="Enter Email"
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="input-group mb-3">
+                <span className="input-group-text">
+                  <FaLock />
+                </span>
+                <input
+                  type="password"
+                  className="form-control"
+                  placeholder="Enter Password"
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+
+              <div className="d-flex justify-content-between mb-3">
+                <div>
+                  <input type="checkbox" className="form-check-input me-2" />
+                  Remember me
+                </div>
+
+                <a href="/" className="text-decoration-none">
+                  Forgot Password?
+                </a>
+              </div>
+
+              <button
+                type="button"
+                className="btn btn-primary w-100 login-btn"
+                onClick={handleLogin}
+              >
+                Login
+              </button>
+
+              <div className="text-center my-4 text-muted">
+                OR
+              </div>
+
+              <div className="d-flex justify-content-center">
+                <GoogleLogin
+                  onSuccess={handleSuccess}
+                  onError={handleError}
+                />
+              </div>
+
+              <p className="text-center mt-4 text-muted">
+                Don't have an account?
+                <span
+                  className="text-primary fw-bold ms-2"
+                  style={{ cursor: "pointer" }}
+                >
+                  Register
+                </span>
+              </p>
+
+            </form>
+
+          </div>
+
         </div>
+
+      </div>
+    </div>
+  </div>
+</div>
     )
 }
 

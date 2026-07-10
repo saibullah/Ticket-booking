@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { CartContext } from '../Component/CardContext';
 import Navbar from '../Component/Navbar';
-
+import '../Addtocart.css'
 function AddtoCart() {
   const { cart, setCart } = useContext(CartContext);
   const totalPrice = cart.reduce((acc, item) => {
@@ -38,35 +38,72 @@ function AddtoCart() {
     });
   }
   return (
-  
-      <div className='container-fluid'>
-       
-        <div className='row g-3'>
-           <Navbar />
-          <h2>Your Cart</h2>
-          {cart.map((item, index) => (
-            <div key={index} className="card mb-3 p-3 col-sm-4">
-              <img src={item.image} alt="loading" style={{ height: '450px', objectFit: 'fill' }} />
 
-              <h4>{item.name}</h4>
-              <p>{item.title}</p>
-              <div className='d-flex  justify-content-center '>
-                <button className="btn btn-danger m-2" onClick={() => decrease(item._id)} > Decrease </button>
-
-
-
-                <button className="btn btn-success m-2" onClick={() => increase(item._id)}>Increase</button>
+     <div className="cart-page">
+  <Navbar />
+  <div className="container py-5">
+    <div className="text-center mb-5">
+      <h1 className="fw-bold">🛒 My Cart</h1>
+      <p className="text-muted">
+        Review your selected movie tickets
+      </p>
+    </div>
+    <div className="row g-4">
+      {cart.map((item, index) => (
+        <div className="col-lg-4 col-md-6" key={index}>
+          <div className="card cart-card border-0 shadow">
+            <img
+              src={item.image}
+              className="cart-image"
+              alt={item.name}
+            />
+            <div className="card-body">
+              <h4 className="fw-bold">{item.name}</h4>
+              <p className="text-muted">
+                {item.title}
+              </p>
+              <h5 className="text-primary">
+                ₹{item.ticketprice}
+              </h5>
+              <div className="quantity-box my-4">
+                <button
+                  className="btn btn-danger"
+                  onClick={() => decrease(item._id)}
+                >
+                  −
+                </button>
+                <span className="mx-4 fw-bold fs-4">
+                  {item.quantity}
+                </span>
+                <button
+                  className="btn btn-success"
+                  onClick={() => increase(item._id)}
+                >
+                  +
+                </button>
               </div>
-              <h4>Quantity :{item.quantity}</h4>
-              <p>Total: {item.ticketprice * item.quantity}</p>
+              <h5>
+                Total :
+                <span className="text-success">
+                  ₹{item.ticketprice * item.quantity}
+                </span>
+              </h5>
             </div>
-          )
-
-
-          )}
+          </div>
         </div>
-        <h3> Total Amount :{totalPrice}</h3>
-      </div>
+      ))}
+    </div>
+    <div className="summary-card mt-5">
+      <h3>Total Amount</h3>
+      <h1 className="text-success">
+        ₹{totalPrice}
+      </h1>
+      <button className="btn btn-primary btn-lg mt-3">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+</div>
     
   );
 }
