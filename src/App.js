@@ -22,11 +22,8 @@ function App() {
       <CartContext>
         <BrowserRouter>
           <Routes>
-            <Route
-              path="/home"
-              element={
-                <ProtectRoute> <> <Navbar /> <Card /> </> </ProtectRoute>} />
-            <Route path='/' element={ <Login /> } />
+            <Route path="/home" element={<ProtectRoute> <> <Navbar /> <Card /> </> </ProtectRoute>} />
+            <Route path='/' element={<Login />} />
             {/* <Route path="/home" element={<ProtectRoute><Card /></ProtectRoute>} /> */}
             <Route path="/contact" element={<ProtectRoute><Contact /></ProtectRoute>} />
             <Route path="/about-us" element={<ProtectRoute><About /></ProtectRoute>} />

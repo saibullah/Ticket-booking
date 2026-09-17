@@ -16,7 +16,7 @@ function Login() {
 
         // CHECK LOGIN
         if (
-            email === "abcd" &&
+            email === "user12@gmail.com" &&
             password === "1234"
         ) {
             localStorage.setItem("login", true);
@@ -63,7 +63,7 @@ function Login() {
                 <input
                   type="email"
                   className="form-control"
-                  placeholder="Enter Email"
+                  placeholder="Enter user12@gmail.com"
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
@@ -75,7 +75,7 @@ function Login() {
                 <input
                   type="password"
                   className="form-control"
-                  placeholder="Enter Password"
+                  placeholder="Enter 1234"
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>

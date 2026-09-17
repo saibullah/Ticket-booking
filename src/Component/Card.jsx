@@ -71,9 +71,9 @@ function Card() {
   <div className="container py-5">
 
     <div className="text-center mb-5">
-      <h1 className="fw-bold">🎬 Movie Tickets</h1>
+      <h1 className="fw-bold">🎬 Movie Hub DVD Store</h1>
       <p className="text-muted">
-        Book your favorite movie tickets instantly.
+        Book your favorite movie DVD instantly.
       </p>
     </div>
 
@@ -99,9 +99,7 @@ function Card() {
           <option value="high">High Price</option>
         </select>
       </div>
-
     </div>
-
     <div className="row g-4">
 
       {filteredProduct.map((product) => (
